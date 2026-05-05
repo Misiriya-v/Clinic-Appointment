@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doctor Dashboard - Clinic Appointments</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="favicon.svg" />
+</head>
+<body class="bg-gray-100">
+  <div class="container mx-auto mt-10">
+    <div class="header">
+        <div class="logo"><img src="img/logo.svg" alt="Clinic" class="logo-img"> Clinic Appointment</div>
+        <nav>
+            <a href="doctor-dashboard.html">Dashboard</a>
+            <a href="doctor-appointments.html">Appointments</a>
+            <a href="#" id="logout">Logout</a>
+        </nav>
+    </div>
+
+    <div class="card p-10">
+      <h2 class="text-3xl font-bold mb-4">Doctor Dashboard</h2>
+      <p class="text-xl text-gray-600 mb-8">Welcome, <span id="doctorName" class="font-bold"></span></p>
+      <div class="flex gap-4">
+        <a href="doctor-appointments.html" class="btn btn-primary">View Appointments</a>
+      </div>
+    </div>
+  </div>
+  <script src="js/doctor-dashboard.js"></script>
+  <script>
+    document.getElementById('logout').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Appointment - Clinic Appointments</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="favicon.svg" />
+</head>
+<body class="bg-gray-100">
+  <div class="container mx-auto mt-10">
+    <div class="header">
+        <div class="logo"><img src="img/logo.svg" alt="Clinic" class="logo-img"> Clinic Appointment</div>
+        <nav>
+            <a href="patient-dashboard.html">Dashboard</a>
+            <a href="book.html">Book Appointment</a>
+            <a href="patient-appointments.html">My Appointments</a>
+            <a href="#" id="logout">Logout</a>
+        </nav>
+    </div>
+
+    <div class="flex justify-center">
+      <div class="w-full max-w-lg">
+        <div class="bg-white shadow-lg rounded-xl p-10">
+          <h2 class="text-3xl font-bold text-center text-gray-800 mb-8">Book an Appointment</h2>
+          <form id="bookForm">
+            <div class="mb-5">
+              <label for="doctorSelect" class="block text-gray-700 font-bold mb-2">Doctor</label>
+              <select id="doctorSelect" class="form-select w-full"></select>
+            </div>
+            <div class="mb-5">
+              <label for="date" class="block text-gray-700 font-bold mb-2">Date</label>
+              <input type="date" id="date" class="form-input w-full" required>
+            </div>
+            <div class="mb-5">
+              <label for="time" class="block text-gray-700 font-bold mb-2">Time</label>
+              <input type="time" id="time" class="form-input w-full" required>
+            </div>
+            <div class="mb-8">
+              <label for="notes" class="block text-gray-700 font-bold mb-2">Notes</label>
+              <textarea id="notes" class="form-input w-full" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full">Book Appointment</button>
+          </form>
+          <div id="msg"></div>
+          <p class="text-center text-gray-600 mt-8">
+            <a href="patient-dashboard.html" class="text-primary hover:underline">Back to Dashboard</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="js/book.js"></script>
+  <script>
+    document.getElementById('logout').addEventListener('click', () => {
+        localStorage.removeItem('token');
+        window.location.href = 'login.html';
+    });
+  </script>
+</body>
+</html>

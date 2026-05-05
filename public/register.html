@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register - Clinic Appointments</title>
+  <link rel="icon" href="favicon.svg" />
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-image: url('../regitser_img.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      font-family: Arial, sans-serif;
+    }
+
+    /* DARK OVERLAY */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      z-index: 0;
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+
+      /* GLASS EFFECT */
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      box-shadow:
+        0 20px 45px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+
+      padding: 48px 44px;
+      max-width: 520px;
+      width: 100%;
+
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      width: 42px;
+      height: 42px;
+    }
+
+    .logo-text {
+      font-size: 21px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 28px;
+      font-weight: 700;
+      color: #111;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: #111;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      padding: 14px 15px;
+      font-size: 15px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.85);
+      color: #111;
+    }
+
+    .form-input::placeholder {
+      color: #666;
+    }
+
+    button {
+      margin-top: 6px;
+      padding: 15px;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+
+      background: linear-gradient(135deg, #0d6efd, #0a58ca);
+      color: #fff;
+
+      box-shadow: 0 6px 18px rgba(13, 110, 253, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 26px rgba(13, 110, 253, 0.55);
+    }
+
+    #msg {
+      min-height: 18px;
+      font-size: 14px;
+      text-align: center;
+      color: #b02a37;
+    }
+
+    p {
+      text-align: center;
+      font-size: 14px;
+      color: #111;
+    }
+
+    a {
+      color: #0d6efd;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+
+    <div class="logo-container">
+      <img src="img/logo.svg" alt="Clinic" class="logo-img">
+      <span class="logo-text">Clinic Appointment</span>
+    </div>
+
+    <h2>Create Your Account</h2>
+
+    <form id="registerForm">
+      <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" class="form-input" required>
+      </div>
+
+      <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" class="form-input" required>
+      </div>
+
+      <div>
+        <label for="password">Password</label>
+        <input type="password" id="password" class="form-input" required>
+      </div>
+
+      <div>
+        <label for="role">Role</label>
+        <select id="role" class="form-select">
+          <option value="patient">Patient</option>
+          <option value="doctor">Doctor</option>
+        </select>
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <div id="msg"></div>
+
+    <p>
+      Already have an account?
+      <a href="login.html">Login</a>
+    </p>
+
+  </div>
+
+  <script src="js/register.js"></script>
+</body>
+</html>
